@@ -104,6 +104,23 @@ As TVs com Google TV (ex.: Xiaomi) **não deixam trocar o ecrã inicial**. Por i
   - se é o **PIN de controlo parental** (aparece ao abrir certos canais/programas): desligue-o nas definições da própria app (na amigo tv: *Definições → Controlo parental / Programas bloqueados*);
   - se é o **login da conta** (email/palavra-passe): a sessão expira do lado do operador. Na amigo tv, contacte a Vodafone. Evite também "limpezas de memória/dados" automáticas (ex.: *Gestor da TV* da Xiaomi, *MemoryClean* das boxes), porque podem terminar a sessão.
 
+## Levar a box em viagem (WireGuard sempre ligado a casa)
+
+Uma box pode ficar com a VPN **WireGuard sempre ligada** ao router de casa. Fora de casa, tudo passa por casa e a amigo tv, o Plex, etc. funcionam como se estivesse na rede local. Testado numa **X96Q** (Android 10).
+
+- **Instalar o WireGuard**: na TV Atalhos → **Manutenção** (está no catálogo, com o certificado oficial verificado), ou por ADB com o APK de `download.wireguard.com/android-client/`.
+- **A TV Atalhos não fecha o WireGuard**: ao abrir uma app pela TV Atalhos, as outras apps em segundo plano são fechadas para libertar memória, mas o WireGuard fica sempre de fora.
+- **DNS**: no `.conf` use `DNS = 8.8.8.8, 8.8.4.4`. Com `1.1.1.1` (Cloudflare) a amigo tv dá o erro **TAV1830**, porque não encontra a cache da operadora.
+- **Sempre ligada**: ligue o túnel uma vez na app e deixe-o ligado. Depois, por ADB:
+  ```
+  adb shell appops set com.wireguard.android ACTIVATE_VPN allow
+  adb shell settings put secure always_on_vpn_app com.wireguard.android
+  adb shell settings put secure always_on_vpn_lockdown 0
+  ```
+  Ao ligar a box, o WireGuard volta a ligar os túneis que estavam ligados quando ela foi desligada. Se desligar o túnel à mão, ele fica desligado. Com `lockdown 0`, se a VPN falhar (ex.: hotel que bloqueia VPN), a box continua com internet normal.
+
+O passo a passo completo (criar a chave, importar o túnel sem mexer no comando) está no README do [wg-manager](https://github.com/brumarx/wg-manager#box-android-tv-sempre-ligada-a-casa-viagens).
+
 ## Compilar (programadores)
 
 Não precisa de Android Studio nem de Gradle. Em Debian/Ubuntu (incluindo Raspberry Pi):
