@@ -100,9 +100,13 @@ As TVs com Google TV (ex.: Xiaomi) **não deixam trocar o ecrã inicial**. Por i
 - **A app não abre sozinha ao ligar**: confirme a permissão acima e que abriu a TV Atalhos pelo menos uma vez. Teste **desligando da tomada**, porque o botão de desligar do comando só põe a TV em espera e não é um arranque completo. Algumas boxes têm um "gestor de arranque"/"limpeza de memória" que bloqueia apps. Nesse caso, ponha a TV Atalhos como permitida.
 - **Os ícones dos atalhos dizem "Atalho 1/2/3" e não o nome da app**: é uma limitação do Android, porque o nome do ícone é fixo dentro do APK. A lista de cima na TV Atalhos mostra a que app corresponde cada atalho.
 
-- **A amigo tv (ou outra app) às vezes pede a senha/PIN**: a TV Atalhos **não pode** preencher nem saltar a senha de outra app. É a segurança da conta, e só a app/operador a controla. O que pode ajudar:
-  - se é o **PIN de controlo parental** (aparece ao abrir certos canais/programas): desligue-o nas definições da própria app (na amigo tv: *Definições → Controlo parental / Programas bloqueados*);
-  - se é o **login da conta** (email/palavra-passe): a sessão expira do lado do operador. Na amigo tv, contacte a Vodafone. Evite também "limpezas de memória/dados" automáticas (ex.: *Gestor da TV* da Xiaomi, *MemoryClean* das boxes), porque podem terminar a sessão.
+- **A amigo tv às vezes pede o email e a palavra-passe** (perdeu a sessão): desde a v1.6 a TV Atalhos pode **entrar sozinha**. Quando aparece o ecrã de login da amigo tv, preenche o email e a senha e carrega em *Avançar*.
+  - **Como ativar**: no computador, preencha `AMIGO_EMAIL`, `AMIGO_PASSWORD` e `TV_IP` num ficheiro `.env` (fora do repositório, nunca o publique) e corra `./login-amigo-adb.sh caminho/do/.env`. Para apagar: `./login-amigo-adb.sh --apagar caminho/do/.env`.
+  - Os dados ficam **só na TV**, na memória privada da TV Atalhos. Só o ADB os pode gravar; outras apps da TV não.
+  - Precisa do serviço de acessibilidade **"TV Atalhos – só esta app"** ligado (é o que vê o ecrã de login; `./instalar-adb.sh IP --so-esta-app` liga-o).
+  - Faz no máximo **2 tentativas a cada 10 minutos**, para não bloquear a conta se a senha estiver errada. Se mudar a senha da conta, volte a correr o script.
+  - Se continuar a perder a sessão, evite "limpezas de memória/dados" automáticas (ex.: *Gestor da TV* da Xiaomi, *MemoryClean* das boxes) e confirme na Vodafone o limite de aparelhos da conta.
+- **A amigo tv pede um PIN ao abrir certos canais/programas**: é o **controlo parental**, que a TV Atalhos não preenche. Desligue-o nas definições da própria app (*Definições → Controlo parental / Programas bloqueados*).
 
 ## Levar a box em viagem (WireGuard sempre ligado a casa)
 
